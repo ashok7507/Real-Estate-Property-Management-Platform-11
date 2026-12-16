@@ -1,0 +1,95 @@
+<div class="form-page">
+
+  <div class="page-header">
+    <div>
+      <h2>{{ isEditMode ? 'Edit Owner' : 'Add New Owner' }}</h2>
+      <p>
+        {{ isEditMode ? 'Update owner information.' : 'Enter the details to register a new owner.' }}
+      </p>
+    </div>
+
+    <a routerLink="/owners" class="back-button">
+      ← Back to Owners
+    </a>
+  </div>
+
+  <div class="form-card">
+
+    <div class="form-title">
+      <h3>Owner Information</h3>
+      <p>All fields are required.</p>
+    </div>
+
+    <div *ngIf="loading && isEditMode" class="message">
+      Loading owner details...
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <form
+      *ngIf="!loading || !isEditMode"
+      (ngSubmit)="saveOwner()"
+      #ownerForm="ngForm">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>First Name</label>
+          <input
+            type="text"
+            name="firstName"
+            [(ngModel)]="owner.firstName"
+            placeholder="Enter first name"
+            required />
+        </div>
+
+        <div class="form-group">
+          <label>Last Name</label>
+          <input
+            type="text"
+            name="lastName"
+            [(ngModel)]="owner.lastName"
+            placeholder="Enter last name"
+            required />
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="owner.email"
+            placeholder="Enter email address"
+            required />
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input
+            type="tel"
+            name="phone"
+            [(ngModel)]="owner.phone"
+            placeholder="Enter phone number"
+            required />
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/owners" class="cancel-button">
+          Cancel
+        </a>
+
+        <button
+          type="submit"
+          [disabled]="ownerForm.invalid || loading">
+          {{ loading ? 'Saving...' : (isEditMode ? 'Update Owner' : 'Save Owner') }}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

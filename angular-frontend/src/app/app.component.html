@@ -1,0 +1,52 @@
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">R</span>
+      <span>RealEstate</span>
+    </div>
+
+    <p class="menu-heading">MAIN MENU</p>
+
+    <nav>
+      <a routerLink="/owners" routerLinkActive="active">
+        <span>👥</span> Owners
+      </a>
+
+      <a routerLink="/properties" routerLinkActive="active">
+        <span>🏠</span> Properties
+      </a>
+
+      <a routerLink="/add-owner" routerLinkActive="active">
+        <span>➕</span> Add Owner
+      </a>
+
+      <a routerLink="/add-property" routerLinkActive="active">
+        <span>🏡</span> Add Property
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Real Estate Management
+      <small>Property Platform</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h2>Real Estate Management</h2>
+        <p>Manage your owners and properties</p>
+      </div>
+      <span class="admin-label">Admin Panel</span>
+    </header>
+
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+
+</div>

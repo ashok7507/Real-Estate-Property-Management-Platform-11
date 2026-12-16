@@ -1,0 +1,153 @@
+
+<div class="form-page">
+
+  <div class="page-header">
+    <div>
+      <h1>{{ isEditMode ? 'Edit Property' : 'Add New Property' }}</h1>
+      <p>Enter property information below.</p>
+    </div>
+
+    <a routerLink="/properties" class="back-btn">
+      ← Back to Properties
+    </a>
+  </div>
+
+  <div class="form-card">
+
+    <h2>Property Information</h2>
+
+    <p *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </p>
+
+    <p *ngIf="loading && isEditMode" class="loading">
+      Loading property details...
+    </p>
+
+    <form #propertyForm="ngForm"
+          (ngSubmit)="saveProperty()"
+          *ngIf="!loading || !isEditMode">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Property Title *</label>
+          <input
+            type="text"
+            name="title"
+            [(ngModel)]="property.title"
+            placeholder="Enter property title"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Property Type *</label>
+          <select
+            name="propertyType"
+            [(ngModel)]="property.propertyType"
+            required>
+            <option value="">Select Property Type</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Villa">Villa</option>
+            <option value="House">House</option>
+            <option value="Plot">Plot</option>
+            <option value="Commercial">Commercial</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Location *</label>
+          <input
+            type="text"
+            name="location"
+            [(ngModel)]="property.location"
+            placeholder="Enter location"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Price (INR) *</label>
+          <input
+            type="number"
+            name="price"
+            [(ngModel)]="property.price"
+            min="1"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Bedrooms *</label>
+          <input
+            type="number"
+            name="bedrooms"
+            [(ngModel)]="property.bedrooms"
+            min="0"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Bathrooms *</label>
+          <input
+            type="number"
+            name="bathrooms"
+            [(ngModel)]="property.bathrooms"
+            min="0"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Status *</label>
+          <select
+            name="status"
+            [(ngModel)]="property.status"
+            required>
+            <option value="AVAILABLE">Available</option>
+            <option value="SOLD">Sold</option>
+            <option value="RENTED">Rented</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Select Owner *</label>
+          <select
+            name="owner"
+            [(ngModel)]="property.owner.id"
+            required>
+            <option [ngValue]="undefined">Select Owner</option>
+            <option *ngFor="let owner of owners"
+                    [ngValue]="owner.id">
+              {{ owner.firstName }} {{ owner.lastName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Description *</label>
+          <textarea
+            name="description"
+            [(ngModel)]="property.description"
+            rows="5"
+            placeholder="Enter property description"
+            required>
+          </textarea>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/properties" class="cancel-btn">
+          Cancel
+        </a>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="propertyForm.invalid || loading || owners.length === 0">
+          {{ loading ? 'Saving...' : (isEditMode ? 'Update Property' : 'Save Property') }}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

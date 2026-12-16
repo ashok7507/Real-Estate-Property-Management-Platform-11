@@ -1,0 +1,108 @@
+
+<div class="page-header">
+  <div>
+    <h1>Properties Management</h1>
+    <p>Manage all your properties in one place.</p>
+  </div>
+
+  <a routerLink="/add-property" class="add-btn">
+    + Add New Property
+  </a>
+</div>
+
+<div class="stats-card">
+  <div class="stats-icon">🏠</div>
+  <div>
+    <h3>{{ properties.length }}</h3>
+    <p>Total Properties</p>
+  </div>
+</div>
+
+<div class="table-card">
+
+  <div class="table-header">
+    <h2>All Properties</h2>
+
+    <input
+      type="text"
+      placeholder="Search properties..."
+      [(ngModel)]="searchKeyword"
+      (input)="filterProperties()">
+  </div>
+
+  <p *ngIf="loading" class="loading">Loading properties...</p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <div class="table-responsive" *ngIf="!loading && !errorMessage">
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Property</th>
+          <th>Type</th>
+          <th>Location</th>
+          <th>Price</th>
+          <th>Bedrooms</th>
+          <th>Owner</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let property of filteredProperties">
+          <td>{{ property.id }}</td>
+
+          <td>
+            <strong>{{ property.title }}</strong>
+          </td>
+
+          <td>{{ property.propertyType }}</td>
+
+          <td>{{ property.location }}</td>
+
+          <td>{{ property.price | currency:'INR':'symbol':'1.0-0' }}</td>
+
+          <td>{{ property.bedrooms }}</td>
+
+          <td>
+            {{ property.owner?.firstName }}
+            {{ property.owner?.lastName }}
+          </td>
+
+          <td>
+            <span class="status-badge"
+              [ngClass]="property.status?.toLowerCase()">
+              {{ property.status }}
+            </span>
+          </td>
+
+          <td class="actions">
+            <a
+              [routerLink]="['/edit-property', property.id]"
+              class="edit-btn">
+              Edit
+            </a>
+
+            <button
+              class="delete-btn"
+              (click)="deleteProperty(property.id!)">
+              Delete
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredProperties.length === 0">
+          <td colspan="9" class="empty-message">
+            No properties found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>

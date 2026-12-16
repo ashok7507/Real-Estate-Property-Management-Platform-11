@@ -1,0 +1,174 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-header h2 {
+  color: #172554;
+  font-size: 25px;
+}
+
+.page-header p {
+  color: #64748b;
+  margin-top: 7px;
+}
+
+.add-button {
+  background: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.add-button:hover {
+  background: #1d4ed8;
+}
+
+.stats-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  width: 240px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stats-card span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.stats-card h2 {
+  color: #172554;
+  font-size: 28px;
+  margin-top: 8px;
+}
+
+.stats-icon {
+  background: #dbeafe;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 22px;
+}
+
+.table-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.table-header h3 {
+  color: #172554;
+}
+
+.table-header input {
+  padding: 11px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  width: 280px;
+  outline: none;
+}
+
+.table-header input:focus {
+  border-color: #2563eb;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 15px;
+  font-size: 13px;
+}
+
+td {
+  padding: 16px 15px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 14px;
+}
+
+tr:hover td {
+  background: #f8fafc;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.edit-button,
+.delete-button {
+  padding: 7px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.edit-button {
+  background: #dbeafe;
+  color: #1d4ed8;
+  margin-right: 8px;
+}
+
+.delete-button {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+}
+
+.message,
+.empty-message {
+  padding: 25px;
+  text-align: center;
+  color: #64748b;
+}
+
+.error-message {
+  padding: 12px;
+  color: #dc2626;
+  background: #fee2e2;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+@media (max-width: 650px) {
+  .page-header,
+  .table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .table-header input {
+    width: 100%;
+  }
+
+  .stats-card {
+    width: 100%;
+  }
+}
