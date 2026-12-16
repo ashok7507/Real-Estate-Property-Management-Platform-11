@@ -8,7 +8,7 @@ import { Owner } from '../models/owner';
 })
 export class OwnerService {
 
-  private apiUrl = 'http://15.252.241.249:8080/api/v1/owners';
+  private apiUrl = 'http://13.127.92.229:8080/api/v1/owners';
 
   constructor(private http: HttpClient) { }
 

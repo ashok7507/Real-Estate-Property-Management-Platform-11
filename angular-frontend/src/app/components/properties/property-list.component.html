@@ -70,13 +70,13 @@
           <td>{{ property.bedrooms }}</td>
 
           <td>
-            {{ property.owner?.firstName }}
-            {{ property.owner?.lastName }}
+            {{ property.owner.firstName }}
+            {{ property.owner.lastName }}
           </td>
 
           <td>
             <span class="status-badge"
-              [ngClass]="property.status?.toLowerCase()">
+              [ngClass]="property.status.toLowerCase()">
               {{ property.status }}
             </span>
           </td>

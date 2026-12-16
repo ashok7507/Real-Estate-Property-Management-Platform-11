@@ -6,14 +6,17 @@ import { FormsModule } from '@angular/forms';
 
 import { AppComponent } from './app.component';
 
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { ChatbotComponent } from './components/chatbot/chatbot.component';
 import { OwnerListComponent } from './components/owners/owner-list.component';
 import { OwnerFormComponent } from './components/owners/owner-form.component';
-
 import { PropertyListComponent } from './components/properties/property-list.component';
 import { PropertyFormComponent } from './components/properties/property-form.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/owners', pathMatch: 'full' },
+  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
+
+  { path: 'dashboard', component: DashboardComponent },
 
   { path: 'owners', component: OwnerListComponent },
   { path: 'add-owner', component: OwnerFormComponent },
@@ -23,12 +26,14 @@ const routes: Routes = [
   { path: 'add-property', component: PropertyFormComponent },
   { path: 'edit-property/:id', component: PropertyFormComponent },
 
-  { path: '**', redirectTo: '/owners' }
+  { path: '**', redirectTo: '/dashboard' }
 ];
 
 @NgModule({
   declarations: [
     AppComponent,
+    DashboardComponent,
+    ChatbotComponent,
     OwnerListComponent,
     OwnerFormComponent,
     PropertyListComponent,
@@ -43,7 +48,6 @@ const routes: Routes = [
   ],
 
   providers: [],
-
   bootstrap: [AppComponent]
 })
 export class AppModule { }

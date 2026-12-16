@@ -1,0 +1,132 @@
+<div class="dashboard">
+
+  <section class="welcome-section">
+    <div>
+      <span class="eyebrow">PROPERTY MANAGEMENT</span>
+      <h1>Dashboard Overview</h1>
+      <p>Welcome to your real estate management workspace.</p>
+    </div>
+    <a routerLink="/add-property" class="primary-btn">
+      <span>＋</span> Add New Property
+    </a>
+  </section>
+
+  <section class="stats-grid">
+
+    <div class="stat-card owners-card">
+      <div class="stat-top">
+        <span class="stat-icon">👥</span>
+        <span class="stat-label">OWNERS</span>
+      </div>
+      <h2>{{ stats.totalOwners }}</h2>
+      <p>Total Registered Owners</p>
+    </div>
+
+    <div class="stat-card properties-card">
+      <div class="stat-top">
+        <span class="stat-icon">🏠</span>
+        <span class="stat-label">PROPERTIES</span>
+      </div>
+      <h2>{{ stats.totalProperties }}</h2>
+      <p>Total Listed Properties</p>
+    </div>
+
+    <div class="stat-card available-card">
+      <div class="stat-top">
+        <span class="stat-icon">🔑</span>
+        <span class="stat-label">AVAILABLE</span>
+      </div>
+      <h2>{{ stats.availableProperties }}</h2>
+      <p>Properties Available</p>
+    </div>
+
+    <div class="stat-card rented-card">
+      <div class="stat-top">
+        <span class="stat-icon">📋</span>
+        <span class="stat-label">RENTED</span>
+      </div>
+      <h2>{{ stats.rentedProperties }}</h2>
+      <p>Currently Rented</p>
+    </div>
+
+  </section>
+
+  <section class="value-banner">
+    <div>
+      <span class="value-label">TOTAL PROPERTY PORTFOLIO VALUE</span>
+      <h2>{{ stats.totalPropertyValue | currency:'INR':'symbol':'1.0-0' }}</h2>
+      <p>Combined value of all listed properties</p>
+    </div>
+    <div class="value-icon">₹</div>
+  </section>
+
+  <section class="properties-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Recent Properties</h2>
+        <p>Explore your latest property listings</p>
+      </div>
+      <a routerLink="/properties" class="view-all">View All Properties →</a>
+    </div>
+
+    <div *ngIf="loading" class="message">
+      Loading dashboard statistics...
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="properties.length === 0" class="message">
+      No properties available yet.
+    </div>
+
+    <div class="property-grid" *ngIf="properties.length > 0">
+
+      <article class="property-card" *ngFor="let property of properties">
+
+        <div class="property-image">
+          <img
+            [src]="
+              property.propertyType.toLowerCase().includes('villa')
+              ? 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700'
+              : property.propertyType.toLowerCase().includes('apartment')
+              ? 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700'
+              : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700'
+            "
+            [alt]="property.title"
+            loading="lazy">
+
+          <span class="property-status"
+            [ngClass]="property.status.toLowerCase()">
+            {{ property.status }}
+          </span>
+        </div>
+
+        <div class="property-info">
+          <span class="property-type">{{ property.propertyType }}</span>
+          <h3>{{ property.title }}</h3>
+
+          <p class="property-location">
+            <span>📍</span> {{ property.location }}
+          </p>
+
+          <div class="property-details">
+            <span>🛏 {{ property.bedrooms }} Beds</span>
+            <span>🛁 {{ property.bathrooms }} Baths</span>
+          </div>
+
+          <div class="property-bottom">
+            <strong>{{ property.price | currency:'INR':'symbol':'1.0-0' }}</strong>
+            <a [routerLink]="['/edit-property', property.id]">View Details →</a>
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</div>

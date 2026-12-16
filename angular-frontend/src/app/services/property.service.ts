@@ -10,7 +10,7 @@ import { Property } from '../models/property';
 })
 export class PropertyService {
 
-  private apiUrl = 'http://15.252.241.249:8080/api/v1/properties';
+  private apiUrl = 'http://13.127.92.229:8080/api/v1/properties';
 
   constructor(private http: HttpClient) { }
 

@@ -1,7 +1,7 @@
-
 <div class="app-layout">
 
   <aside class="sidebar">
+
     <div class="brand">
       <span class="brand-icon">R</span>
       <span>RealEstate</span>
@@ -10,6 +10,10 @@
     <p class="menu-heading">MAIN MENU</p>
 
     <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <span>📊</span> Dashboard
+      </a>
+
       <a routerLink="/owners" routerLinkActive="active">
         <span>👥</span> Owners
       </a>
@@ -31,7 +35,10 @@
       Real Estate Management
       <small>Property Platform</small>
     </div>
+
   </aside>
+
+  <app-chatbot></app-chatbot>
 
   <main class="main-content">
 
@@ -40,6 +47,7 @@
         <h2>Real Estate Management</h2>
         <p>Manage your owners and properties</p>
       </div>
+
       <span class="admin-label">Admin Panel</span>
     </header>
 

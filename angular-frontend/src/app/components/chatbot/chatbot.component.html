@@ -1,0 +1,64 @@
+<!-- Floating Chat Button -->
+<button class="chat-toggle" (click)="toggleChat()" aria-label="Open chatbot">
+  <span *ngIf="!isOpen">💬</span>
+  <span *ngIf="isOpen">✕</span>
+</button>
+
+<!-- Chat Window -->
+<div class="chat-window" *ngIf="isOpen">
+
+  <div class="chat-header">
+    <div class="bot-avatar">🏡</div>
+
+    <div class="header-info">
+      <h3>RealEstate Assistant</h3>
+      <span><i></i> Online | Ready to help</span>
+    </div>
+
+    <button class="reset-btn" (click)="resetChat()" title="Restart Chat">
+      ↻
+    </button>
+  </div>
+
+  <div class="chat-body" #chatBody>
+
+    <div class="welcome-note">
+      Welcome to RealEstate Property Management!
+    </div>
+
+    <div
+      *ngFor="let message of messages"
+      class="message-row"
+      [ngClass]="message.sender">
+
+      <div class="message-avatar" *ngIf="message.sender === 'bot'">
+        🏡
+      </div>
+
+      <div class="message-content">
+
+        <div class="message-bubble">
+          {{ message.text }}
+        </div>
+
+        <div class="option-list" *ngIf="message.options">
+          <button
+            *ngFor="let option of message.options"
+            class="option-btn"
+            (click)="selectOption(option)">
+            {{ option }}
+            <span>›</span>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="chat-footer">
+    <span>Powered by RealEstate Property Management</span>
+  </div>
+
+</div>
