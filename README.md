@@ -208,40 +208,48 @@ Select the database:
 
 ```sql
 USE realestate_db;
+SELECT DATABASE();
 ```
+Create owners table   
 
-The application requires these tables:
+```sql
+CREATE TABLE owners (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100),
+    email VARCHAR(150) UNIQUE,
+    phone VARCHAR(20)
+);
+```
+Create properties Table  
+```sql
+CREATE TABLE properties (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    description TEXT,
+    property_type VARCHAR(50),
+    location VARCHAR(200),
+    price DECIMAL(15,2),
+    bedrooms INT,
+    bathrooms INT,
+    status VARCHAR(50),
+    owner_id BIGINT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
-- `owners`
-- `properties`
+    CONSTRAINT fk_property_owner
+    FOREIGN KEY (owner_id)
+    REFERENCES owners(id)
+);
+```
+Tables verify  
 
-Their columns and relationships must match the Java JPA models:
+```bash
+SHOW TABLES;
 
-**Owner fields:**
-- id
-- firstName
-- lastName
-- email
-- phone
+DESC owners;
 
-**Property fields:**
-- id
-- title
-- description
-- propertyType
-- location
-- price
-- bedrooms
-- bathrooms
-- status
-- owner
-- createdAt
-
-Use the application's existing entity mappings to determine the exact SQL column names, data types, constraints and foreign-key relationship. Do not assume that Java field names and SQL column names are identical.
-
-**Important:** `spring.jpa.hibernate.ddl-auto=none` means Hibernate will not automatically create or update tables. The schema must exist before starting the application.
-
-The existing `springbackend.sql` file contains a `tbl_workers` example and is not the Real Estate application database schema.
+DESC properties;
+```
 
 ### Step 3: Configure RDS security
 
@@ -264,13 +272,42 @@ Navigate to the backend:
 ```bash
 cd spring-backend
 ```
+Java installation  
+```bash
+sudo apt update
+sudo apt install openjdk-8-jdk -y
+```
+```bash
+java -version
+javac -version
+```
+```bash
+mvn -version
+```
+```bash
+sudo apt install maven -y
+```
+Build backend  
+
+```bash
+mvn clean package -DskipTests
+```
+verify  
+
+```bash
+cd /target/spring-backend-v1.jar
+```
+  
+
+
 
 ### Step 1: Configure environment variables
 
 Create a local `.env` file:
 
 ```bash
-cat > .env <<'EOF'
 DB_URL=jdbc:mariadb://YOUR_RDS_ENDPOINT:3306/realestate_db
 DB_USERNAME=YOUR_DB_USERNAME
 DB_PASSWORD=YOUR_DB_PASSWORD
+```
+
