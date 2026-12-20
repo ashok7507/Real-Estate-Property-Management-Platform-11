@@ -285,9 +285,31 @@ javac -version
 mvn -version
 ```
 ```bash
-sudo apt install maven -y
+sudo apt install maven -y  
 ```
-Build backend  
+```bash 
+cd ~/Real-Estate-Property-Management-Platform/spring-backend
+
+sudo mkdir -p /etc/ssl/aws-rds
+
+sudo curl -o /etc/ssl/aws-rds/global-bundle.pem \
+https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem  
+```  
+```bash  
+ls -l /etc/ssl/aws-rds/global-bundle.pem  
+```
+Create a local `.env` file:
+
+```bash
+DB_URL='jdbc:mariadb://YOUR-RDS-ENDPOINT:3306/realestate_db?sslMode=verify-full&serverSslCert=/etc/ssl/aws-rds/global-bundle.pem'
+DB_USERNAME=YOUR_DB_USERNAME
+DB_PASSWORD=YOUR_DB_PASSWORD
+```   
+```bash  
+set -a
+source .env
+set +a
+``` 
 
 ```bash
 mvn clean package -DskipTests
@@ -296,18 +318,18 @@ verify
 
 ```bash
 cd /target/spring-backend-v1.jar
+```  
+```bash  
+curl -i http://localhost:8080/  
+```  
+```bash  
+curl -i http://localhost:8080/actuator/health  
+```  
+```bash  
+curl -i http://localhost:8080/  
 ```
   
 
 
 
-### Step 1: Configure environment variables
-
-Create a local `.env` file:
-
-```bash
-DB_URL=jdbc:mariadb://YOUR_RDS_ENDPOINT:3306/realestate_db
-DB_USERNAME=YOUR_DB_USERNAME
-DB_PASSWORD=YOUR_DB_PASSWORD
-```
 
