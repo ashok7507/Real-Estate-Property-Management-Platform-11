@@ -12,25 +12,25 @@ sudo ./aws/install
 aws configure
 ````
 
-## Step 1: Install Node.js and npm
+## Step 1: Install Node.js 16 and npm
 
 ```bash
-sudo apt update
-sudo apt install nodejs npm
+curl -fsSL https://deb.nodesource.com/setup_16.x | sudo -E bash -
+sudo apt install -y nodejs
 ```
-## Step 2: Check Node.js and npm versions
+## Step 2: Check Node.js 16 and npm versions
 
 ```bash
 node -v
 npm -v
 ```
-## Step 3: Install Angular CLI globally
+## Step 3: Frontend dependencies install
 ```bash
-sudo npm install -g @angular/cli@14.2.1
+npm install
 ```
 ## Step 4: Verify Angular CLI installation
 ```bash
-ng version
+npx ng serve --host 0.0.0.0 --port 4200
 ```
 ## Step 5: Connect to backend server
 ````
