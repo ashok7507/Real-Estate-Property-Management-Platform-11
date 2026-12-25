@@ -1,26 +1,16 @@
-# Maven 3.9.12 with Java 8
 FROM maven:3.9.12-eclipse-temurin-8 AS build
-
-# Set working directory
 WORKDIR /app
+COPY pom.xml .
+RUN mvn -B dependency:go-offline
+COPY src ./src
+RUN mvn -B clean package -DskipTests
 
-# Copy Maven project
-COPY . .
-
-# Build Spring Boot application
-RUN mvn clean package -DskipTests
-
-# Runtime image with Java 8
 FROM eclipse-temurin:8-jre
-
-# Set working directory
 WORKDIR /app
-
-# Copy generated JAR from build stage
+# RDS CA bundle, image ke andar
+ADD https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /etc/ssl/aws-rds/global-bundle.pem
+RUN chmod 644 /etc/ssl/aws-rds/global-bundle.pem
 COPY --from=build /app/target/spring-backend-v1.jar app.jar
-
-# Spring Boot port
+USER 1000
 EXPOSE 8080
-
-# Start application
 CMD ["java", "-jar", "app.jar"]
