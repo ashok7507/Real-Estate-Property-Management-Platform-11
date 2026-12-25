@@ -50,62 +50,45 @@ This guide provides step-by-step instructions for setting up and running a Sprin
 
 Feel free to modify this guide according to your specific requirements.
 
-## Dockerfile
-```dockerfile
-# Use Ubuntu as base image
-FROM ubuntu:latest
+## Deploying on k8s  
 
-# Install dependencies
-RUN apt-get update && \
-    apt-get install -y openjdk-8-jdk maven && \
-    rm -rf /var/lib/apt/lists/*
+```bash  
+cd /speing-backend  
+```  
+```bash  
+docker build -t realstate-backend .
+```  
+then push this image to dockerhub  
 
-# Set the working directory in the container
-WORKDIR /app
-
-# Copy the Maven project directory into the container
-COPY . /app
-
-# Build the Maven project
-RUN mvn clean package -Dmaven.test.skip=true
-
-# Expose the port the application runs on
-EXPOSE 8080
-
-# Command to run the application
-CMD ["java", "-jar", "target/spring-backend-v1.jar"]
+```bash  
+nano spring-backend/.env  
+```  
+```bash  
+DB_URL=jdbc:mariadb://database-1.c3c0ueimsz2i.ap-south-1.rds.amazonaws.com:3306/realestate_db?sslMode=verify-full&serverSslCert=/etc/ssl/aws-rds/global-bundle.pem
+DB_USERNAME=admin
+DB_PASSWORD=Passwd123$  
 ```
-```dockerfile
-# Use Ubuntu as base image
-FROM ubuntu:22.04
-
-# Install dependencies
-RUN apt-get update && \
-    apt-get install -y openjdk-8-jdk curl tar && \
-    rm -rf /var/lib/apt/lists/*
-
-# Install Maven 3.9.16
-RUN curl -fsSL https://archive.apache.org/dist/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.tar.gz \
-    -o /tmp/maven.tar.gz && \
-    tar -xzf /tmp/maven.tar.gz -C /opt && \
-    rm /tmp/maven.tar.gz
-
-# Set Maven environment variables
-ENV MAVEN_HOME=/opt/apache-maven-3.9.16
-ENV PATH="${MAVEN_HOME}/bin:${PATH}"
-
-# Set the working directory in the container
-WORKDIR /app
-
-# Copy the Maven project directory into the container
-COPY . /app
-
-# Build the Maven project
-RUN mvn clean package -Dmaven.test.skip=true
-
-# Expose the port the application runs on
-EXPOSE 8080
-
-# Command to run the application
-CMD ["java", "-jar", "target/spring-backend-v1.jar"]
-```
+```bash  
+kubectl create namespace realestate      # skip if it already exists
+kubectl create secret generic db-secret -n realestate \
+  --from-env-file=spring-backend/.env   
+```  
+```bash  
+kubectl get secret db-secret -n realestate
+kubectl describe secret db-secret -n realestate  
+```  
+```bash  
+sudo vim deployment.yaml
+```  
+```bash  
+kubectl apply -f deployment.yaml -n realstate  
+```  
+```bash  
+sudo vim svc.yaml  
+```  
+```bash  
+kubectl apply -f svc.yaml -n realstate  
+```  
+```bash  
+kubectl port-forward svc/realstate-service 8083:80 -n realestate --address 0.0.0.0  &  
+```  
