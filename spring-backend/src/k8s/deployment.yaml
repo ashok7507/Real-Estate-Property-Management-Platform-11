@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: realstate-deployment
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: realstate
+
+  template:
+    metadata:
+      labels:
+        app: realstate
+
+    spec:
+      containers:
+      - name: realstate-backend
+        imagePullPolicy: IfNotPresent
+        image: ashok7507/realestate-backend:v1
+        ports:
+          - containerPort: 8080
+        envFrom:
+          - secretRef:
+              name: db-secret
